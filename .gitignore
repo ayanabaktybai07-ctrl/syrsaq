@@ -1,0 +1,44 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+backend/*.db
+backend/*.sqlite3
+backend/uploads/
+.pytest_cache/
+
+# Node / Mobile / Admin
+node_modules/
+dist/
+build/
+.expo/
+.expo-shared/
+web-build/
+npm-debug.log*
+
+# Native Android / iOS build artifacts
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/build/
+*.apk
+*.aab
+*.keystore
+!mobile/android/app/debug.keystore
+
+# Environment & Secrets
+.env
+.env.local
+backend/.env
+mobile/.env
+admin/.env
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

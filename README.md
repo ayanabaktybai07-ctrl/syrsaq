@@ -1,2 +1,118 @@
-# syrsaq
-An interactive digital platform for improving public safety in Kyzylorda, featuring a city safety map, information about poorly lit areas, crime reports, phishing awareness, cybersecurity education, and useful safety recommendations for residents.
+# Заң мен тәртіп (SyrSaq) — Қызылорда қаласының AI-негізделген қоғамдық қауіпсіздік платформасы
+
+**Заң мен тәртіп (SyrSaq)** — InnoFest инновациялық жобасы аясында Қызылорда қаласының тұрғындарына арналып әзірленген заманауи **GovTech / Smart City** мобильді қосымшасы, FastAPI сервері және әкімшілік мониторинг панелі.
+
+---
+
+## Жобаның мүмкіндіктері (Как работает платформа)
+
+### 1. Мобильное приложение (`mobile/` — React Native + Expo + TypeScript)
+Полностью на казахском языке с поддержкой светлой и тёмной темы (GovTech-палитра `#14283F` / `#167C80`):
+- **Басты бет (Главный экран):** живые показатели безопасности Қызылорды из БД, превью городской GIS-карты (`44.8488° N, 65.4823° E`), экстренные уведомления (102/112/1414), быстрый доступ ко всем модулям и последние подтверждённые обращения.
+- **Қызылорда қауіпсіздік картасы (Интерактивная GIS-карта Қызылорды):**
+  - Строго ограничена сервисной зоной города Қызылорда (`44.72–44.98`, `65.32–65.66`) на базе реальных карт OpenStreetMap.
+  - **4 независимых слоя:** `Көше жарықтандыруы` (уличное освещение), `Оқиғалар картасы` (агрегированные и модерированные инциденты), `Жол қауіпсіздігі` (дорожная безопасность и переходы), `Қоғамдық қауіпсіздік` (общественная безопасность).
+  - **Түнгі қауіпсіздік режимі (Ночной режим безопасности):** тёмная карта OpenStreetMap с подсветкой неосвещённых и слабоосвещённых участков и отдельной маркировкой участков без данных.
+  - **Защита приватности:** чувствительные инциденты отображаются агрегированными зонами (без раскрытия частных адресов и личных данных), у каждого маркера указана категория достоверности (`Ресми дерек`, `Расталған азаматтық хабарлама`, `Тексерілмеген хабарлама`, `Белгісіз ақпарат`).
+- **Хабарламаны AI арқылы тексеру (AI-анализатор SMS и WhatsApp):** анализ подозрительных сообщений, номеров и скриншотов (OCR) на признаки фишинга и мошенничества (оценка риска `0–100`, выявленные паттерны, рекомендации на казахском языке). Поддерживает внешний LLM API (с явным согласием пользователя) и встроенный локальный казахско-русский анализатор (`fallback`).
+- **Қауіпсіздік AI көмекшісі (AI-ассистент):** чат-консультант по кибербезопасности и защите от мошенников (понимает казахский и русский, отвечает на казахском, содержит готовые быстрые вопросы).
+- **Қала қауіпсіздігі туралы хабарлау:** форма подачи обращений с выбором слоя/категории, статуса освещения, точки на карте Қызылорды, микрорайона, фото, анонимного режима и выдачей кода отслеживания `QZ-XXXXXX`.
+- **Профиль и настройки:** регистрация/вход (JWT + Argon2), гостевой режим, история сохранённых AI-анализов с удалением, обратная связь (`Пікір қалдыру`), смена темы и настройка адреса API-сервера.
+
+### 2. Backend API (`backend/` — Python + FastAPI + SQLAlchemy + PostgreSQL/PostGIS)
+- 20+ нормализованных таблиц (`users`, `user_profiles`, `city_areas`, `geographical_layers`, `incident_categories`, `safety_reports`, `lighting_reports`, `report_verifications`, `report_status_history`, `feedback`, `admin_responses`, `ai_analyses`, `ai_conversations`, `ai_messages`, `notifications`, `admin_audit_logs`, `refresh_tokens` и др.).
+- Ролевой контроль доступа (`USER` / `ADMIN`), JWT access/refresh-токены, хэширование паролей Argon2, rate limiting (`slowapi`), Swagger UI (`/docs`).
+- Поддержка **PostgreSQL + PostGIS** (в Docker/production) и автоматическая работа на **SQLite** для быстрого локального запуска.
+
+### 3. Административная панель (`admin/` — React + TypeScript + Vite + Recharts + Leaflet)
+- Защищённый вход только для ролей `ADMIN`.
+- **Қызылорда қаласының қауіпсіздік мониторингі:** живые KPI-показатели из БД, интерактивная карта Қызылорды с ночным режимом, автоматическое выделение районов со скоплением подтверждённых обращений (≥ 2), аналитические графики по районам и динамике, фильтрация и модерация обращений с обязательной записью в журнал аудита (`admin_audit_logs`).
+- Управление пользователями, обработка отзывов (`Пайдаланушылардың пікірлері`), уведомления и журнал аудита.
+
+---
+
+## Структура репозитория
+
+```text
+├── backend/          # FastAPI, SQLAlchemy, Alembic, AI-сервис, seed Қызылорды, автотесты
+├── mobile/           # React Native + Expo Router мобильное приложение (Android / iOS)
+├── admin/            # React + TypeScript административная панель мониторинга
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+---
+
+## Как запустить проект (Инструкция по запуску)
+
+### Вариант A — Через Docker (Backend + PostgreSQL/PostGIS + Admin Panel)
+
+```bash
+cp .env.example .env
+docker compose up --build -d
+```
+- **API / Swagger:** `http://localhost:8000/docs`
+- **Админ-панель:** `http://localhost:5173`
+
+---
+
+### Вариант B — Локальный запуск без Docker
+
+#### 1. Запуск Backend (Python 3.12+)
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+alembic upgrade head
+python -m app.seed
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+Проверка API-тестов:
+```bash
+python -c "import tests.test_api as t; t.test_health(); t.test_kyzylorda_map_config_and_layers(); t.test_kyzylorda_map_reports_and_bounds(); t.test_ai_message_analyzer_fallback(); t.test_ai_chat_kazakh_response(); t.test_rbac_and_admin_kyzylorda_monitoring(); print('ALL PASSED')"
+```
+
+#### 2. Запуск Админ-панели (Node.js 20+)
+```bash
+cd admin
+npm install
+npm run dev
+```
+Откройте `http://localhost:5173`.
+
+#### 3. Запуск Мобильного приложения (Expo Go / Android APK)
+Создайте `mobile/.env` с локальным IP вашего компьютера в Wi-Fi сети:
+```env
+EXPO_PUBLIC_API_URL=http://<ВАШ_ЛОКАЛЬНЫЙ_IP>:8000/api
+```
+Запуск в режиме разработки (Expo Go):
+```bash
+cd mobile
+npm install
+npx expo start
+```
+Отсканируйте QR-код в приложении **Expo Go** на смартфоне Android/iOS.
+
+**Сборка автономного Android APK:**
+```bash
+cd mobile
+npx expo prebuild --platform android
+cd android
+./gradlew assembleRelease
+# Готовый APK: mobile/android/app/build/outputs/apk/release/app-release.apk
+```
+
+---
+
+## Демонстрационные аккаунты (создаются через `python -m app.seed`)
+
+| Роль | Email | Пароль |
+|------|-------|--------|
+| **Администратор** | `admin@zanmentartip.kz` | `AdminSafe2026!` |
+| **Пользователь** | `aidos@example.kz` | `UserSafe2026!` |
+
+## Внешние интеграции (опционально)
+- **LLM API (`OPENAI_API_KEY`):** если ключ не задан в `.env`, AI-анализатор сообщений и AI-помощник работают в прозрачном локальном режиме (`Алдын ала режим`) на базе казахско-русских NLP-правил.
+- **OCR (`tesseract-ocr`):** предустановлен в `backend/Dockerfile` (`kaz`, `rus`, `eng`); без него при загрузке скриншота пользователь получает понятную подсказку для ручного ввода текста.

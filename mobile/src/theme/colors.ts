@@ -1,0 +1,43 @@
+export const lightColors = {
+  navy: "#14283F",
+  navySecondary: "#23374D",
+  graphite: "#18232F",
+  primary: "#14283F",
+  teal: "#167C80",
+  background: "#F3F5F7",
+  card: "#FFFFFF",
+  surface: "#EBF0F4",
+  text: "#192A3A",
+  textSecondary: "#718096",
+  border: "#DCE2E8",
+  warning: "#C18A36",
+  danger: "#B94B4B",
+  success: "#37846A",
+  info: "#477DA9",
+  purple: "#6B5B95",
+  orange: "#D97736",
+  white: "#FFFFFF",
+};
+
+export const darkColors = {
+  navy: "#14283F",
+  navySecondary: "#23374D",
+  graphite: "#18232F",
+  primary: "#167C80",
+  teal: "#1E9CA1",
+  background: "#0F1923",
+  card: "#18232F",
+  surface: "#202F40",
+  text: "#F1F5F9",
+  textSecondary: "#94A3B8",
+  border: "#2A3D52",
+  warning: "#D49B42",
+  danger: "#CF5E5E",
+  success: "#429E7F",
+  info: "#5B9BD5",
+  purple: "#8C7BB8",
+  orange: "#E28B4E",
+  white: "#FFFFFF",
+};
+
+export type AppColors = typeof lightColors;

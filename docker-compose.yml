@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: zan_men_tartip_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-zan_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zan_secret_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-zan_men_tartip}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-zan_admin} -d ${POSTGRES_DB:-zan_men_tartip}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: zan_men_tartip_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-zan_admin}:${POSTGRES_PASSWORD:-zan_secret_pass}@db:5432/${POSTGRES_DB:-zan_men_tartip}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-secret-key-change-in-production}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:8081,http://localhost:19006
+      AI_PROVIDER: ${AI_PROVIDER:-fallback}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_uploads:/app/uploads
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+    container_name: zan_men_tartip_admin
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000/api
+
+volumes:
+  pgdata:
+  backend_uploads:

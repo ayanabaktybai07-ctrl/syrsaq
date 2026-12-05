@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Заң мен тәртіп",
+    "slug": "zan-men-tartip",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "zanmentartip",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "backgroundColor": "#14283F",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "kz.zanmentartip.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Қызылорда қауіпсіздік картасында орналасқан жеріңізді көрсету үшін геолокация қажет.",
+        "NSPhotoLibraryUsageDescription": "Күмәнді хабарлама скриншотын немесе оқиға фотосын жүктеу үшін галереяға рұқсат қажет."
+      }
+    },
+    "android": {
+      "package": "kz.zanmentartip.app",
+      "versionCode": 2,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#14283F"
+      },
+      "permissions": [
+        "INTERNET",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Қызылорда қауіпсіздік картасын пайдалану үшін геолокацияға рұқсат беріңіз."
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}
