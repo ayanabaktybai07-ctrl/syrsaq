@@ -74,7 +74,7 @@ export const useAppStore = create<AppState>()(
       setCustomApiUrl: (customApiUrl) => set({ customApiUrl }),
     }),
     {
-      name: "zan-men-tartip-store",
+      name: "abaila-store",
       storage: createJSONStorage(() => AsyncStorage),
     }
   )

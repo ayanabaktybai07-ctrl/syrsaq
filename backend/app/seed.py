@@ -488,10 +488,10 @@ def run_seed():
             cat_map[ic["slug"]] = existing
 
         # 5. Seed Admin & Demo User (Kyzylorda residents)
-        admin = db.query(User).filter(User.email == "admin@zanmentartip.kz").first()
+        admin = db.query(User).filter(User.email == "admin@abaila.kz").first()
         if not admin:
             admin = User(
-                email="admin@zanmentartip.kz",
+                email="admin@abaila.kz",
                 password_hash=hash_password("AdminSafe2026!"),
                 role="ADMIN",
                 is_active=True,

@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function BrandHeader({
-  title = "Заң мен тәртіп",
+  title = "Abaila",
   subtitle = "Қоғамдық қауіпсіздік платформасы",
   cityTag,
   rightSlot,

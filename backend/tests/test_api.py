@@ -109,7 +109,7 @@ def test_rbac_and_admin_kyzylorda_monitoring():
 
     admin_login = client.post(
         "/api/auth/login",
-        json={"email": "admin@zanmentartip.kz", "password": "AdminSafe2026!"},
+        json={"email": "admin@abaila.kz", "password": "AdminSafe2026!"},
     )
     assert admin_login.status_code == 200
     admin_token = admin_login.json()["access_token"]

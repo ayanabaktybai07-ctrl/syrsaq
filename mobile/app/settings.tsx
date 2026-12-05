@@ -177,7 +177,7 @@ export default function SettingsScreen() {
       <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <Text style={[styles.sectionTitle, { color: colors.text }]}>Қосымша туралы</Text>
         <Text style={{ color: colors.textSecondary, fontSize: 12.5, lineHeight: 19 }}>
-          «Заң мен тәртіп» (v1.1.0) — Қызылорда қаласының тұрғындарына арналған қоғамдық қауіпсіздік және Smart City мониторинг платформасы (InnoFest).
+          «Abaila» (v1.1.0) — Қызылорда қаласының тұрғындарына арналған қоғамдық қауіпсіздік және Smart City мониторинг платформасы (InnoFest).
           {"\n"}Шұғыл қызметтер: 102 (Полиция), 112 (ТЖМ), 1414 (Бірыңғай байланыс орталығы).
         </Text>
       </View>

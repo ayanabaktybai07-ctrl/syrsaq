@@ -72,7 +72,7 @@ export default function AuthScreen() {
               {mode === "login" ? "Жүйеге кіру" : "Тіркелу"}
             </Text>
             <Text style={[styles.sub, { color: colors.textSecondary }]}>
-              Заң мен тәртіп • Қызылорда қаласы
+              Abaila • Қызылорда қаласы
             </Text>
           </View>
         </View>

@@ -13,7 +13,7 @@ from app.core.limiter import limiter
 settings = get_settings()
 
 app = FastAPI(
-    title="Заң мен тәртіп API",
+    title="Abaila API",
     description="Қазақстан азаматтарына арналған AI-негізделген қоғамдық қауіпсіздік платформасы",
     version="1.0.0",
 )

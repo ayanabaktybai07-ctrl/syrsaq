@@ -91,7 +91,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={["top"]}>
       <BrandHeader
-        title="Заң мен тәртіп"
+        title="Abaila"
         subtitle="Қоғамдық қауіпсіздік платформасы"
         cityTag="Қызылорда"
         rightSlot={

@@ -288,7 +288,7 @@ export default function App() {
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
             <BrandShieldLogo size={38} />
             <div>
-              <h1 style={{ margin: 0, fontSize: 18, color: "#14283F", fontWeight: 800 }}>Заң мен тәртіп</h1>
+              <h1 style={{ margin: 0, fontSize: 18, color: "#14283F", fontWeight: 800 }}>Abaila</h1>
               <div style={{ fontSize: 12, color: "#718096", marginTop: 2 }}>Қызылорда қаласы • Әкімшілік мониторинг</div>
             </div>
           </div>
@@ -298,7 +298,7 @@ export default function App() {
             </div>
           )}
           <label style={labelStyle}>Қызметтік электрондық пошта</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required style={inputStyle} placeholder="admin@zanmentartip.kz" />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required style={inputStyle} placeholder="admin@abaila.kz" />
           <label style={labelStyle}>Құпиясөз</label>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required style={inputStyle} placeholder="••••••••" />
           <button type="submit" style={{ ...primaryBtnStyle, width: "100%", justifyContent: "center", padding: "11px 16px", marginTop: 6 }}>
@@ -326,7 +326,7 @@ export default function App() {
           <div style={{ display: "flex", alignItems: "center", gap: 11, paddingBottom: 18, marginBottom: 18, borderBottom: "1px solid #23374D" }}>
             <BrandShieldLogo size={34} />
             <div>
-              <div style={{ fontWeight: 800, fontSize: 15, letterSpacing: 0.2 }}>Заң мен тәртіп</div>
+              <div style={{ fontWeight: 800, fontSize: 15, letterSpacing: 0.2 }}>Abaila</div>
               <div style={{ fontSize: 11, color: "#94A3B8" }}>Қызылорда Smart City</div>
             </div>
           </div>
